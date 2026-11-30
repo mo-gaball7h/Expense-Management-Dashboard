@@ -1,35 +1,35 @@
 <p-confirmdialog styleClass="logout-confirm-dialog" [draggable]="false" [dismissableMask]="false" [closeOnEscape]="false" />
-<div class="app-shell" (click)="closeUserMenu()">
+<div class="app-shell" [class.sidebar-collapsed]="sidebarCollapsed" (click)="closeUserMenu()">
   <div class="mobile-overlay" [class.visible]="menuOpen" (click)="closeMenu()"></div>
   
   <!-- القائمة الجانبية (Sidebar) بعد الحذف النظيف -->
   <aside class="sidebar" [class.open]="menuOpen">
-    <a routerLink="/dashboard" class="brand" (click)="closeMenu()">
-      <span class="brand-mark"><i class="pi pi-wallet"></i></span>
-      <span><strong>Spendwise</strong><small>EXPENSE MANAGER</small></span>
-    </a>
+    <div class="brand">
+      <button class="brand-mark sidebar-toggle" type="button" (click)="toggleSidebar()" [attr.aria-label]="sidebarExpanded ? 'Collapse sidebar' : 'Expand sidebar'" [attr.aria-expanded]="sidebarExpanded" [title]="sidebarExpanded ? 'Collapse sidebar' : 'Expand sidebar'"><i class="pi" [ngClass]="sidebarToggleIcon"></i></button>
+      <span class="brand-copy"><strong>Spendwise</strong><small>EXPENSE MANAGER</small></span>
+    </div>
     
     <p class="nav-label">WORKSPACE</p>
     <nav>
-      <a *ngIf="permissions.has('dashboard.view')" routerLink="/dashboard" routerLinkActive="active" (click)="closeMenu()"><i class="pi pi-th-large"></i><span>Dashboard</span></a>
-      <a *ngIf="permissions.has('expenses.view')" routerLink="/expenses" routerLinkActive="active" (click)="closeMenu()"><i class="pi pi-receipt"></i><span>Expenses</span></a>
-      <a *ngIf="permissions.has('categories.view')" routerLink="/categories" routerLinkActive="active" (click)="closeMenu()"><i class="pi pi-tags"></i><span>Categories</span></a>
-      <a *ngIf="permissions.has('reports.view')" routerLink="/reports" routerLinkActive="active" (click)="closeMenu()"><i class="pi pi-chart-bar"></i><span>Reports</span></a>
+      <a *ngIf="permissions.has('dashboard.view')" routerLink="/dashboard" routerLinkActive="active" (click)="closeMenu()" title="Dashboard"><i class="pi pi-th-large"></i><span>Dashboard</span></a>
+      <a *ngIf="permissions.has('expenses.view')" routerLink="/expenses" routerLinkActive="active" (click)="closeMenu()" title="Expenses"><i class="pi pi-receipt"></i><span>Expenses</span></a>
+      <a *ngIf="permissions.has('categories.view')" routerLink="/categories" routerLinkActive="active" (click)="closeMenu()" title="Categories"><i class="pi pi-tags"></i><span>Categories</span></a>
+      <a *ngIf="permissions.has('reports.view')" routerLink="/reports" routerLinkActive="active" (click)="closeMenu()" title="Reports"><i class="pi pi-chart-bar"></i><span>Reports</span></a>
     </nav>
     
     <p class="nav-label secondary-label" *ngIf="permissions.has('settings.view')">PREFERENCES</p>
     <nav>
-      <a *ngIf="permissions.has('settings.view')" routerLink="/settings" routerLinkActive="active" (click)="closeMenu()"><i class="pi pi-cog"></i><span>Settings</span></a>
+      <a *ngIf="permissions.has('settings.view')" routerLink="/settings" routerLinkActive="active" (click)="closeMenu()" title="Settings"><i class="pi pi-cog"></i><span>Settings</span></a>
     </nav>
 
     <p class="nav-label access-label" *ngIf="permissions.hasAny(['users.view', 'roles.view'])">ACCESS CONTROL</p>
     <nav *ngIf="permissions.hasAny(['users.view', 'roles.view'])">
-      <button class="nav-group-toggle" type="button" (click)="accessMenuOpen = !accessMenuOpen" [attr.aria-expanded]="accessMenuOpen">
+      <button class="nav-group-toggle" type="button" (click)="toggleAccessMenu()" [attr.aria-expanded]="accessMenuOpen" title="Administration">
         <i class="pi pi-shield"></i><span>Administration</span><i class="pi submenu-chevron" [ngClass]="accessMenuOpen ? 'pi-angle-up' : 'pi-angle-down'"></i>
       </button>
       <div class="access-subnav" *ngIf="accessMenuOpen">
-        <a *ngIf="permissions.has('users.view')" routerLink="/users" routerLinkActive="active" (click)="closeMenu()"><i class="pi pi-users"></i><span>Users</span></a>
-        <a *ngIf="permissions.has('roles.view')" routerLink="/roles-permissions" routerLinkActive="active" (click)="closeMenu()"><i class="pi pi-key"></i><span>Roles &amp; permissions</span></a>
+        <a *ngIf="permissions.has('users.view')" routerLink="/users" routerLinkActive="active" (click)="closeMenu()" title="Users"><i class="pi pi-users"></i><span>Users</span></a>
+        <a *ngIf="permissions.has('roles.view')" routerLink="/roles-permissions" routerLinkActive="active" (click)="closeMenu()" title="Roles &amp; permissions"><i class="pi pi-key"></i><span>Roles &amp; permissions</span></a>
       </div>
     </nav>
   </aside>
@@ -37,7 +37,7 @@
   <!-- المنطقة الرئيسية والهيدر العلوي -->
   <main class="main-area">
     <header class="topbar">
-      <button class="menu-toggle" type="button" (click)="menuOpen = !menuOpen" aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen"><i class="pi" [ngClass]="menuOpen ? 'pi-times' : 'pi-bars'"></i></button>
+      <button class="menu-toggle" type="button" (click)="toggleSidebar()" aria-label="Toggle sidebar" [title]="sidebarExpanded ? 'Close navigation' : 'Open navigation'" [attr.aria-expanded]="sidebarExpanded"><i class="pi" [ngClass]="sidebarToggleIcon"></i></button>
       <div class="breadcrumb">Workspace <i class="pi pi-angle-right"></i> <strong>Expense management</strong></div>
       
       <div class="topbar-right">

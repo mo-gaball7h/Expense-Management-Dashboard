@@ -17,6 +17,7 @@ import { Role } from '../../core/models/auth.model';
 })
 export class MainLayout implements OnInit {
   menuOpen = false;
+  sidebarCollapsed = false;
   userMenuOpen = false;
   accessMenuOpen = false;
   isDarkMode = false;
@@ -29,6 +30,15 @@ export class MainLayout implements OnInit {
   ) {}
 
   get currentUser() { return this.auth.currentUser; }
+
+  get sidebarToggleIcon(): string {
+    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 900;
+    return isMobile ? (this.menuOpen ? 'pi-times' : 'pi-bars') : (this.sidebarCollapsed ? 'pi-angle-double-right' : 'pi-bars');
+  }
+
+  get sidebarExpanded(): boolean {
+    return typeof window !== 'undefined' && window.innerWidth <= 900 ? this.menuOpen : !this.sidebarCollapsed;
+  }
 
   get avatarInitials(): string {
     return (this.currentUser?.name ?? 'User').split(/\s+/).map(part => part[0]).slice(0, 2).join('').toUpperCase();
@@ -43,7 +53,28 @@ export class MainLayout implements OnInit {
 
   ngOnInit(): void {
     this.isDarkMode = localStorage.getItem('theme') === 'dark';
+    this.sidebarCollapsed = localStorage.getItem('sidebar-collapsed') === 'true';
     this.applyTheme();
+  }
+
+  toggleSidebar(): void {
+    if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+      this.menuOpen = !this.menuOpen;
+      return;
+    }
+    this.menuOpen = false;
+    this.sidebarCollapsed = !this.sidebarCollapsed;
+    localStorage.setItem('sidebar-collapsed', String(this.sidebarCollapsed));
+  }
+
+  toggleAccessMenu(): void {
+    if (this.sidebarCollapsed) {
+      this.sidebarCollapsed = false;
+      localStorage.setItem('sidebar-collapsed', 'false');
+      this.accessMenuOpen = true;
+      return;
+    }
+    this.accessMenuOpen = !this.accessMenuOpen;
   }
   closeMenu(): void { 
     this.menuOpen = false; 

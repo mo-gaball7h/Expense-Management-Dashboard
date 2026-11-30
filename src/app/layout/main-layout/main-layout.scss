@@ -15,7 +15,7 @@
     flex-direction: column;
     flex-shrink: 0;
     z-index: 100;
-    transition: transform 0.3s ease;
+    transition: width 0.25s ease, transform 0.3s ease;
 
     .brand {
       display: flex;
@@ -35,6 +35,16 @@
         align-items: center;
         justify-content: center;
         font-size: 18px;
+      }
+
+      .sidebar-toggle {
+        flex: 0 0 40px;
+        padding: 0;
+        border: 0;
+        cursor: pointer;
+        transition: background .18s ease, color .18s ease, transform .18s ease;
+        &:hover { background: #e0e7ff; color: #3730a3; }
+        &:focus-visible { outline: 3px solid rgba(99, 102, 241, .3); outline-offset: 2px; }
       }
 
       span {
@@ -143,11 +153,18 @@
 
       .menu-toggle {
         display: none;
-        background: none;
-        border: none;
-        font-size: 20px;
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        background: #ffffff;
+        font-size: 16px;
         cursor: pointer;
         color: #64748b;
+        transition: background .18s ease, border-color .18s ease, color .18s ease;
+        &:hover { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
       }
 
       .breadcrumb {
@@ -344,6 +361,7 @@
       border-color: #334155;
 
       .brand { color: #f8fafc; }
+      .brand .sidebar-toggle { background: #252454; color: #a5b4fc; &:hover { background: #312e81; color: #e0e7ff; } }
       nav a {
         color: #94a3b8;
         &:hover { background-color: #334155; color: #f8fafc; }
@@ -361,6 +379,7 @@
         background-color: #1e293b;
         border-color: #334155;
         .breadcrumb { color: #94a3b8; strong { color: #f8fafc; } }
+        .menu-toggle { background: #0f172a; border-color: #334155; color: #cbd5e1; &:hover { background: #273449; border-color: #475569; color: #f8fafc; } }
         .topbar-right {
           .theme-toggle-btn {
             background: #0f172a;
@@ -397,6 +416,22 @@
       }
     }
   }
+}
+
+@media (min-width: 901px) {
+  .app-shell.sidebar-collapsed .sidebar { width: 76px; }
+  .app-shell.sidebar-collapsed .sidebar .brand { justify-content: center; padding-right: 12px; padding-left: 12px; }
+  .app-shell.sidebar-collapsed .sidebar .brand > span:not(.brand-mark) { display: none; }
+  .app-shell.sidebar-collapsed .sidebar .nav-label { display: none; }
+  .app-shell.sidebar-collapsed .sidebar nav { padding-right: 9px; padding-left: 9px; }
+  .app-shell.sidebar-collapsed .sidebar nav > a,
+  .app-shell.sidebar-collapsed .sidebar nav .access-subnav a { justify-content: center; gap: 0; padding: 12px 0; }
+  .app-shell.sidebar-collapsed .sidebar nav > a > span,
+  .app-shell.sidebar-collapsed .sidebar nav .access-subnav a > span { display: none; }
+  .app-shell.sidebar-collapsed .sidebar nav .nav-group-toggle { justify-content: center; padding-right: 0; padding-left: 0; }
+  .app-shell.sidebar-collapsed .sidebar nav .nav-group-toggle > span,
+  .app-shell.sidebar-collapsed .sidebar nav .nav-group-toggle .submenu-chevron,
+  .app-shell.sidebar-collapsed .sidebar nav .access-subnav { display: none; }
 }
 
 .mobile-overlay { display: none; }
